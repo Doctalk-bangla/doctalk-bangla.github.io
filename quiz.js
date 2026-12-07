@@ -73,7 +73,7 @@ async function loadStatus() {
   if (!STATUS.open) {
     $('#playBtn').textContent = 'প্রতিযোগিতা এখন বন্ধ';
     if (STATUS.start && Date.now() < Date.parse(STATUS.start)) { $('#closedT').textContent = 'কুইজ শিগগিরই শুরু হচ্ছে!'; }
-    else if (STATUS.end) { $('#closedT').textContent = 'এই রাউন্ড শেষ হয়েছে 🎉'; $('#closedP').textContent = 'বিজয়ীর নাম শিগগিরই আমাদের ফেসবুক পেজে ঘোষণা হবে। পরের রাউন্ডের খবর পেতে পেজ ফলো করুন।'; }
+    else if (STATUS.end) { $('#closedT').textContent = 'এই রাউন্ড শেষ হয়েছে 🎉'; $('#closedP').textContent = 'বিজয়ীর নাম ওপরে দেওয়া আছে। পরের রাউন্ডের খবর পেতে পেজ ফলো করুন।'; }
   }
   tick(); setInterval(tick, 1000);
   const h = location.hash.slice(1);
@@ -88,6 +88,12 @@ function tick() {
   const pad = (n) => bn(String(n).padStart(2, '0'));
   $('[data-cd=d]').textContent = pad(d); $('[data-cd=h]').textContent = pad(h); $('[data-cd=m]').textContent = pad(m); $('[data-cd=s]').textContent = pad(s);
 }
+
+// ===== past winners =====
+fetch('data/quiz-winners.json?_=' + Date.now()).then((r) => r.json()).then((w) => {
+  if (!Array.isArray(w) || !w.length) return; const x = w[0], b = $('#winBox');
+  b.innerHTML = `🥇 <b>রাউন্ড ${bn(x.round)} বিজয়ী: ${x.name}</b> (${x.district})<br><small>${bn(x.score)}/১৫ সঠিক, ${bn(x.time)} সেকেন্ডে · অভিনন্দন! 🎉</small>`; b.hidden = false;
+}).catch(() => {});
 
 // ===== districts =====
 fetch('data/geo.json').then((r) => r.json()).then((g) => {

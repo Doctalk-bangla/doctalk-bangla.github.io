@@ -2,7 +2,8 @@
 // ===== settings (edit these) =====
 const CONFIG = {
   FB_URL: 'https://www.facebook.com/profile.php?id=61596380207663',   // Facebook page link
-  SURVEY_URL: ''                                      // Google Apps Script web-app URL (survey answers -> Google Sheet)
+  SURVEY_URL: '',
+  QUIZ_API: 'https://script.google.com/macros/s/AKfycbzFMFaEF07XPV-SZvXGXrSSi_mD1_WEsU5Ranc9KgNixZq0UvlPtbq1m8s8wyFwXck7/exec'                                      // Google Apps Script web-app URL (survey answers -> Google Sheet)
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const L = (bn, en) => `<span lang="bn">${bn}</span><span lang="en">${en}</span>`;
@@ -38,7 +39,7 @@ window.addEventListener('hashchange', route);
 $$('[data-fb]').forEach((a) => { a.href = CONFIG.FB_URL; a.target = '_blank'; a.rel = 'noopener'; });
 
 // ===== data =====
-const DATA = { posts: [], geo: null, prices: null, alerts: null, lib: null };
+const DATA = { posts: [], geo: null, prices: null, alerts: null, lib: null, reels: [], winners: [] };
 const DATA_V = new Date().toISOString().slice(0, 13); // hourly cache-bust so nightly updates show quickly
 const getJSON = (u) => fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + DATA_V).then((r) => r.json()).catch(() => null);
 
@@ -46,7 +47,8 @@ const getJSON = (u) => fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + DATA_V).
 function renderAlerts() {
   const a = DATA.alerts; if (!a || !a.items.length) { $('.alert').classList.add('hidden'); return; }
   let i = 0; const show = () => { const it = a.items[i % a.items.length]; $('#alertText').innerHTML = L(it.bn, it.en); i++; };
-  show(); if (a.items.length > 1 && !renderAlerts.t) renderAlerts.t = setInterval(show, 7000);
+  show(); if (a.items.length > 1 && !renderAlerts.t) renderAlerts.t = setInterval(show, 6000);
+  if (!renderAlerts.c) { renderAlerts.c = 1; $('.alert').addEventListener('click', () => { location.hash = '#home'; setTimeout(() => { const c = $('#alertCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); }); }
 }
 
 // ===== home features =====
@@ -60,16 +62,36 @@ const FEATURES = [
   ['drop', '#tools', 'রক্তদান', 'Blood donation', 'কে কাকে রক্ত দিতে পারে, আমি কি দিতে পারব?', 'Who can give to whom, can I donate?'],
   ['book', '#learn', 'কুইজ ও ডিকশনারি', 'Quizzes & dictionary', 'ভুল ধারণা বনাম সত্য, মেডিকেল শব্দের মানে', 'Myths vs facts, medical words explained']
 ];
-function renderFeatures() { $('#featureGrid').innerHTML = FEATURES.map(([i, h, tb, te, db, de]) => `<a class="card link" href="${h}" style="text-decoration:none;color:inherit"><div class="ico">${ICON[i]}</div><h3>${L(tb, te)}</h3><p class="muted small" style="margin:0">${L(db, de)}</p></a>`).join(''); }
+function renderFeatures() { $('#featureGrid').innerHTML = FEATURES.map(([i, h, tb, te, db, de]) => `<a class="tile" href="${h}" title="${isBn() ? db : de}"><span class="ico">${ICON[i]}</span><b>${L(tb, te)}</b></a>`).join(''); renderTop(); }
+
+// ===== home: quiz card + alert card =====
+const BN = (x) => String(x).replace(/\d/g, (c) => BND[c]);
+let QZ = null;
+function renderTop() {
+  const a = DATA.alerts, ac = $('#alertCard');
+  if (ac && a && a.items) ac.innerHTML = `<h3>⚠️ ${L('এই সপ্তাহের স্বাস্থ্য সতর্কতা', 'Health alerts this week')}</h3><ul>${a.items.map((it) => { const [hb] = it.bn.split(':'), [he] = it.en.split(':'); return `<li><b>${L(hb, he)}:</b> ${L(it.bn.slice(hb.length + 1), it.en.slice(he.length + 1))}</li>`; }).join('')}</ul><p class="small muted">${L('হালনাগাদ', 'Updated')}: ${fmtDate(a.updated)}</p>`;
+  const q = $('#quizCard'); if (!q) return;
+  const W = (DATA.winners || [])[0], st = QZ, now = Date.now();
+  const open = st && st.open, soon = st && st.start && now < Date.parse(st.start);
+  const left = open && st.end ? Math.max(0, Date.parse(st.end) - now) : 0, d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5);
+  const head = open ? L(`🏆 কুইজ রাউন্ড ${BN(st.cycle)} চলছে`, `🏆 Quiz round ${st.cycle} is live`) : soon ? L('🏆 নতুন রাউন্ড শিগগিরই', '🏆 New round starting soon') : L('🏆 স্বাস্থ্য কুইজ চ্যালেঞ্জ', '🏆 Health quiz challenge');
+  const sub = open ? L(`শেষ হতে বাকি ${BN(d)} দিন ${BN(h)} ঘণ্টা${st.players ? ` · এখন পর্যন্ত ${BN(st.players)} জন খেলেছেন` : ' · অংশগ্রহণ ফ্রি'}`, `${d} days ${h} hours left${st.players ? ` · ${st.players} played so far` : ' · free to join'}`) : L('পরের রাউন্ডের খবর পেতে পেজ ফলো করুন', 'Follow the page to hear about the next round');
+  q.innerHTML = `<div class="qc-txt"><small>${head}</small><h3>${L('১৫টি প্রশ্ন, ১টি সারপ্রাইজ গিফট হ্যাম্পার', '15 questions, 1 surprise gift hamper')}</h3><p>${sub}</p></div><div class="qc-gift">🎁</div>${W ? `<div class="qc-win">🥇 ${L(`রাউন্ড ${BN(W.round)} বিজয়ী`, `Round ${W.round} winner`)}: <b>${W.name}</b> (${W.district}) · ${BN(W.score)}/১৫</div>` : ''}<span class="qc-go">${open ? L('এখনই খেলুন →', 'Play now →') : L('বিস্তারিত দেখুন →', 'See details →')}</span>`;
+}
+if (CONFIG.QUIZ_API) fetch(CONFIG.QUIZ_API + '?action=status&_=' + Date.now()).then((r) => r.json()).then((j) => { if (j && j.ok) { QZ = j; renderTop(); } }).catch(() => {});
 
 // ===== posts =====
 const fmtDate = (d) => { const [y, m, dd] = d.split('-').map(Number); const mb = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'], me = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return L(`${NB(dd)} ${mb[m - 1]} ${NB(y).replace(/,/g, '')}`, `${dd} ${me[m - 1]} ${y}`); };
 const postCard = (p, i) => `<article class="card post link" data-post="${i}"><img src="${p.img}" alt="" loading="lazy"><p class="small muted" style="margin:10px 0 0">${fmtDate(p.date)}</p><h3>${p.title}</h3></article>`;
+const pcard = (p, i) => `<article class="pc link" data-post="${i}" tabindex="0"><img src="${p.img}" alt="" loading="lazy"><div><small>${fmtDate(p.date)}</small><h3>${p.title}</h3></div></article>`;
+const rcard = (r) => `<a class="rc" href="${r.url || FBV()}" target="_blank" rel="noopener"><span class="rc-img"><img src="${r.img}" alt="" loading="lazy"><i>▶</i>${r.dur ? `<em>${r.dur}</em>` : ''}</span><b>${r.title}</b></a>`;
 const FBV = () => CONFIG.FB_URL + (CONFIG.FB_URL.includes('?') ? '&sk=videos' : '/videos');
 const videoCard = (v) => `<a class="card post link vcard" href="${v.url || FBV()}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="vthumb">${v.img ? `<img src="${v.img}" alt="" loading="lazy">` : ''}<span class="vplay">▶</span>${v.dur ? `<span class="vdur">${v.dur}</span>` : ''}</div><p class="small muted" style="margin:10px 0 0">${fmtDate(v.date)}</p><h3>${v.title}</h3>${v.hook ? `<p class="small muted" style="margin:0 0 6px">${v.hook}</p>` : ''}<p class="small" style="margin:0;color:#1877F2;font-weight:700">${L('▶ ফেসবুকে ভিডিও দেখুন', '▶ Watch on Facebook')}</p></a>`;
 const videoFallback = () => `<a class="card link vcard" href="${FBV()}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ico">▶</div><h3>${L('আমাদের সব স্বাস্থ্য ভিডিও', 'All our health videos')}</h3><p class="small muted" style="margin:0">${L('প্রতিদিন নতুন বাংলা স্বাস্থ্য ভিডিও, ফেসবুকে দেখুন', 'New Bangla health videos daily, watch on Facebook')}</p></a>`;
 function renderPosts() {
-  $('#latestPosts').innerHTML = DATA.posts.slice(0, 3).map(postCard).join('') || `<p class="muted">${L('লোড হচ্ছে…', 'Loading…')}</p>`;
+  $('#latestPosts').innerHTML = DATA.posts.slice(0, 8).map(pcard).join('') || `<p class="muted">${L('লোড হচ্ছে…', 'Loading…')}</p>`;
+  const lr = $('#latestReels'); if (lr) lr.innerHTML = (DATA.reels || []).slice(0, 10).map(rcard).join('');
+  const fb = $('#folCardBtn'); if (fb) fb.href = CONFIG.FB_URL;
   const lv = $('#latestVideos'); if (lv) lv.innerHTML = (DATA.videos || []).slice(0, 3).map(videoCard).join('') || videoFallback();
   const ab = $('#allVideosBtn'); if (ab) ab.href = FBV();
 }
@@ -338,7 +360,8 @@ $('#instSearch').addEventListener('input', renderInst);
 // ===== boot =====
 function rerender() { renderFeatures(); renderPosts(); renderToolTabs(); renderTool(); fillGeo(); renderSOS(); renderDocs(); renderPrices(); renderLearnTabs(); renderLearn(); renderAlerts(); renderHealthTabs(); renderHealth(); renderHome2(); renderInst(); $('#instSearch').placeholder = isBn() ? 'হাসপাতাল বা রোগ খুঁজুন (যেমন: হার্ট, চট্টগ্রাম)' : 'Search hospital or illness (e.g. heart, Chattogram)'; $('#docSearch').placeholder = isBn() ? 'যেমন: বুকে ব্যথা, জ্বর, চোখ' : 'e.g. chest pain, fever, eye'; $('#priceSearch').placeholder = isBn() ? 'টেস্ট খুঁজুন' : 'Search a test'; }
 (async () => {
-  const [posts, geo, prices, alerts, lib, vids] = await Promise.all(['data/posts.json', 'data/geo.json', 'data/prices.json', 'data/alerts.json', 'data/library.json', 'data/videos.json'].map(getJSON));
+  const [posts, geo, prices, alerts, lib, vids, reels, winners] = await Promise.all(['data/posts.json', 'data/geo.json', 'data/prices.json', 'data/alerts.json', 'data/library.json', 'data/videos.json', 'data/reels.json', 'data/quiz-winners.json'].map(getJSON));
+  DATA.reels = Array.isArray(reels) ? reels : []; DATA.winners = Array.isArray(winners) ? winners : [];
   DATA.posts = posts || []; DATA.videos = Array.isArray(vids) ? vids : []; DATA.geo = geo; DATA.prices = prices; DATA.alerts = alerts; DATA.lib = lib;
   setLang(store.get('lang', 'bn')); route();
 })();
@@ -358,18 +381,23 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.i
   }).catch(() => {});
 })();
 
-// ===== follow-the-page popup: one tap -> popup gone -> Facebook page opens in the same tab =====
+// ===== follow-the-page popup: shows once after the visitor has looked around (25 s or half-way scroll), can be closed =====
 (function followGate() {
-  const dlg = $('#followDlg'), btn = $('#followBtn');
+  const dlg = $('#followDlg'), btn = $('#followBtn'), x = $('#followX');
   if (!dlg || store.get('fb_followed', false)) return;
+  const last = store.get('fb_pop_at', 0); if (Date.now() - last < 3 * 864e5) return;   // at most once every 3 days
   btn.href = CONFIG.FB_URL; btn.target = '_blank'; btn.rel = 'noopener';
-  // Tap: Facebook page opens (app on phones, new tab on computers); this tab stays on the website with the popup closed.
   btn.addEventListener('click', () => {
     store.set('fb_followed', true);
     try { fetch('https://countapi.mileshilliard.com/api/v1/hit/doctalk-bangla-follow-clicks', { keepalive: true }); } catch (err) {}
     setTimeout(() => dlg.close(), 100);
   });
-  dlg.addEventListener('cancel', (e) => e.preventDefault());   // Esc can't close it
-  setTimeout(() => { try { dlg.showModal(); const f = dlg.querySelector('.fw'); f.tabIndex = -1; f.focus(); } catch (e) {} }, 1200);
+  if (x) x.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  let shown = false;
+  const show = () => { if (shown || document.querySelector('dialog[open]')) return; shown = true; store.set('fb_pop_at', Date.now()); try { dlg.showModal(); } catch (e) {} window.removeEventListener('scroll', onScroll); };
+  const onScroll = () => { const h = document.documentElement; if (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) > 0.5) show(); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(show, 25000);
 })();
 }
