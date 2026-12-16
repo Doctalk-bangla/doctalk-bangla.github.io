@@ -55,3 +55,23 @@
 .gate-card .gate-note{margin:12px 0 0;font-weight:600;color:#0B6B4B}.gate-card .gate-win{margin:14px 0 6px;font-size:15px;color:#50685E}
 .gate-see{font:inherit;font-size:16px;background:none;border:0;color:#33594A;text-decoration:underline;padding:12px;min-height:44px;cursor:pointer}
 .gate-see.btn{border:2px solid #0B6B4B;color:#0B6B4B;text-decoration:none;font-weight:700;margin-top:4px}
+
+/* result search page */
+.rs-hero .wrap{padding-block:clamp(26px,5vw,56px);text-align:center}
+.rs-hero h1{font-size:clamp(34px,6vw,56px)}
+.rs-form{background:#fff;color:#0C2A20;border-radius:22px;padding:22px 20px 16px;max-width:460px;margin:22px auto 0;text-align:left}
+.rs-form label{display:block;font-weight:600;font-size:18px;margin-bottom:8px}
+.rs-form input{width:100%;box-sizing:border-box;font:700 26px/1.2 "Plus Jakarta Sans","Hind Siliguri",sans-serif;letter-spacing:.04em;padding:14px 16px;min-height:60px;border:2px solid #0B6B4B;border-radius:14px;background:#F4F8F5;color:#0C2A20}
+.rs-form input:focus-visible{outline:3px solid #F4D58D;outline-offset:2px}
+.rs-form input::placeholder{color:#6D847A;font-weight:600}
+.rs-err{color:#B3152A;font-weight:600;margin:8px 0;min-height:1.5em}
+.rs-priv{margin:12px 0 0;font-size:15px;color:#50685E;text-align:center}
+.rs-form .btn:disabled{opacity:.7}
+#outBox{padding-bottom:0}#outBox[hidden]{display:none}
+.rs-card p{margin:0 0 14px}.rs-card .rhead{font-size:24px;color:var(--ink);margin:0}
+.rs-card .rs-lab{margin:6px 0 0;color:var(--mute)}
+.rs-card .rs-rank{font-size:clamp(64px,18vw,104px);font-weight:700;line-height:1.25;color:light-dark(#D9263C,#FF6B7C);margin:0}
+.rs-card .rs-of{font-size:19px;font-weight:600}
+.rs-dl{display:grid;grid-template-columns:1fr 1fr;margin:0 0 16px;border:1px solid var(--line);border-radius:16px}
+.rs-dl div{padding:12px}.rs-dl div+div{border-left:1px solid var(--line)}.rs-dl dt{color:var(--mute);font-size:16px}.rs-dl dd{margin:0;font-size:26px;font-weight:700}
+.rs-card .rs-note{color:var(--mute);font-size:16px}

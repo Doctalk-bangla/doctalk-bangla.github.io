@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="quiz.css?v=5">
-<link rel="stylesheet" href="victory.css?v=2">
+<link rel="stylesheet" href="victory.css?v=3">
 </head>
 <body class="qz vd">
 <nav class="nav"><div class="wrap">
@@ -39,6 +39,7 @@
       <div class="qcta"><button class="btn big vbtn" data-go="form" id="playBtn">কুইজ শুরু করুন</button><button class="btn ghost" data-go="board">লিডারবোর্ড</button></div>
       <p class="cd-label" id="cdLabel">কুইজ শেষ হতে বাকি</p>
       <div class="cd" id="countdown"><div><b data-cd="h">--</b><span>ঘণ্টা</span></div><div><b data-cd="m">--</b><span>মিনিট</span></div><div><b data-cd="s">--</b><span>সেকেন্ড</span></div></div>
+      <p class="players"><a href="result.html" style="color:#F4D58D">আগেই অংশ নিয়েছেন? নম্বর দিয়ে ফলাফল দেখুন</a></p>
       <p class="players" id="playersLine" hidden>এখন পর্যন্ত <b id="playersN">০</b> জন অংশ নিয়েছেন</p>
     </div>
   </div>
@@ -67,7 +68,7 @@
       <li>ফলাফল ঘোষণা হবে ১৭ ডিসেম্বর ২০২৬, DocTalk-বাংলা ফেসবুক পেজে। বিজয়ীর নামের প্রথম অংশ ও নম্বরের শেষ ৩ সংখ্যা প্রকাশ করা হবে এবং ফোনে যোগাযোগ করা হবে। ৪৮ ঘণ্টার মধ্যে সাড়া না পেলে পরবর্তী জন বিজয়ী হবেন।</li>
       <li>গিফট হ্যাম্পার বাংলাদেশের যেকোনো ঠিকানায় বিনা খরচে কুরিয়ারে পাঠানো হবে। এটি নগদ টাকায় বদলানো যাবে না।</li>
       <li>ভুয়া নম্বর, বট বা অন্য অসদুপায় ধরা পড়লে অংশগ্রহণ বাতিল হবে।</li>
-      <li>আপনার নম্বর শুধু বিজয়ীর সঙ্গে যোগাযোগের জন্য ব্যবহার হবে, কারও সঙ্গে শেয়ার করা হবে না।</li>
+      <li>আপনার নম্বর শুধু বিজয়ীর সঙ্গে যোগাযোগ এবং নম্বর লিখে ফলাফল খোঁজার জন্য ব্যবহার হবে, কারও সঙ্গে শেয়ার করা হবে না।</li>
       <li>এই আয়োজন Facebook বা Meta পরিচালিত, স্পন্সরকৃত বা অনুমোদিত নয়।</li>
     </ol>
   </details>
@@ -152,13 +153,13 @@
     <div class="bhead"><h2>লিডারবোর্ড</h2><span class="muted small" id="bUpd"></span></div>
     <p class="muted small">সর্বোচ্চ স্কোর আগে, সমান হলে কম সময় আগে। প্রতি ৩০ সেকেন্ডে হালনাগাদ হয়।</p>
     <ol class="board" id="board"><li class="muted">লোড হচ্ছে…</li></ol>
-    <div class="qcta col"><button class="btn vbtn full" data-go="form" id="boardPlay">আমিও অংশ নেব</button><button class="btn ghost full" data-go="home">কুইজের পাতা</button></div>
+    <div class="qcta col"><button class="btn vbtn full" data-go="form" id="boardPlay">আমিও অংশ নেব</button><a class="btn ghost full" href="result.html">নম্বর দিয়ে নিজের অবস্থান দেখুন</a><button class="btn ghost full" data-go="home">কুইজের পাতা</button></div>
   </div>
 </section>
 
 <section class="wrap band narrow" data-screen="closed" hidden>
   <div class="card qcard ctr"><h2 id="closedT">বিজয় দিবসের কুইজ শেষ হয়েছে</h2><p id="closedP" class="muted">অংশ নেওয়ার জন্য ধন্যবাদ। ফলাফল ১৭ ডিসেম্বর আমাদের ফেসবুক পেজে।</p>
-  <div class="qcta col"><a class="btn fb full" data-fb href="#">ফেসবুক পেজ</a><button class="btn ghost full" data-go="board">লিডারবোর্ড</button><a class="btn ghost full" href="quiz.html">১৫ দিনের নিয়মিত কুইজ</a></div></div>
+  <div class="qcta col"><a class="btn vbtn full" href="result.html">নম্বর দিয়ে ফলাফল দেখুন</a><a class="btn fb full" data-fb href="#">ফেসবুক পেজ</a><button class="btn ghost full" data-go="board">লিডারবোর্ড</button><a class="btn ghost full" href="quiz.html">১৫ দিনের নিয়মিত কুইজ</a></div></div>
 </section>
 </main>
 
