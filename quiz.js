@@ -51,7 +51,7 @@ function show(name) {
   $$('[data-screen]').forEach((s) => { s.hidden = s.dataset.screen !== name; });
   clearInterval(boardTimer);
   if (name === 'board') { loadBoard(); boardTimer = setInterval(loadBoard, 30000); }
-  if (name !== 'play') window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-go]'); if (!a) return;

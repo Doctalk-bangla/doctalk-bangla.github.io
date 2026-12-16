@@ -1,0 +1,43 @@
+/* Victory Day quiz page (on top of style.css + quiz.css) */
+.vd{--vg:#0B6B4B;--vr:#D9263C;--teal2:light-dark(#0B6B4B,#5FD3A6);--grad:linear-gradient(135deg,#0B6B4B,#12875F);--navy:#0A3D2E;--mint:light-dark(#E7F4EE,#12382B);--bg:light-dark(#F4F8F5,#071A13);--card:light-dark(#fff,#0D2A20);--ink:light-dark(#0C2A20,#EAF5EF);--mute:light-dark(#50685E,#A3BFB2);--line:light-dark(#D9E6DF,#1C4435)}
+.vd .nav{background:rgba(6,40,28,.95)}
+.vbtn{background:var(--vr);color:#fff}.vbtn:hover{background:#bf1d32}
+.vhero{background:linear-gradient(180deg,#0A4431,#06281C 70%);color:#fff;overflow:hidden}
+.vhero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding-block:clamp(20px,5vw,64px)}
+.vtxt{order:-1}
+.vdate{margin:0 0 10px;color:#F4D58D;font-weight:600;font-size:18px}
+.vhero h1{font-size:clamp(42px,6.4vw,76px);line-height:1.18;margin:0 0 16px}
+.vd .lead{font-size:20px;color:#D4E8DE;max-width:30ch;margin:0 0 20px}.vd .lead b{color:#fff}
+.vhero .btn.ghost{color:#fff}
+.vd .cd-label{margin:24px 0 8px;color:#BFD8CC}
+.vd .cd div{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+.vd .cd b{font-family:"Hind Siliguri",sans-serif;font-weight:700}.vd .cd span,.vd .players{color:#BFD8CC}.vd .players b{color:#fff}
+.vart{text-align:center}
+.sun{width:min(440px,100%);height:auto;overflow:visible}
+.sun .ring{fill:none;stroke:rgba(255,255,255,.1);stroke-width:1.5}
+.sun .ecg{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;animation:vecg 1.8s ease-out both}
+@keyframes vecg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.sun .ecg{animation:none}}
+@media(max-width:820px){.vhero-in{grid-template-columns:1fr;gap:0;text-align:center;padding-block:14px 34px}.vtxt{order:0}.sun{width:min(210px,56vw)}.vdate{margin-top:10px;font-size:16px}.vd .lead{font-size:18px;margin-inline:auto}.vhero .qcta{justify-content:center}.vd .cd{justify-content:center}.vhero .vbtn{width:100%;justify-content:center}}
+.vband{max-width:820px}
+.vfacts{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.vfacts li{padding:14px 10px;text-align:center;border-right:1px solid var(--line);font-size:16px}.vfacts li:last-child{border:0}.vfacts b{color:var(--teal2);font-size:21px}
+@media(max-width:640px){.vfacts{grid-template-columns:1fr 1fr}.vfacts li:nth-child(2){border-right:0}.vfacts li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.vsteps{list-style:none;counter-reset:s;margin:0;padding:0}
+.vsteps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.vsteps li:before{content:counter(s,bengali);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--vr);color:#fff;font-weight:700;font-size:20px}
+.vsteps h3{margin:4px 0 2px}.vsteps p{margin:0;color:var(--mute)}
+.vfollow{margin:24px 0}.vd .btn.fb svg{width:22px;height:22px}
+.vd .warn{background:var(--mint);border-color:var(--line);color:var(--ink)}
+.vd #startBtn{background:var(--vr);box-shadow:none}
+.vd #joinForm .chk{display:block;position:relative;padding-left:34px}.vd #joinForm .chk input{position:absolute;left:0;top:2px;margin:0;min-height:0}
+.vd footer{background:#06281C;color:#BFD8CC}.vd .qfoot,.vd .qfoot .small{color:#BFD8CC}.vd .qfoot a{color:#fff}
+.rhead{font-weight:700;font-size:19px;margin:0;color:var(--mute)}
+.vd .score b{background:none;color:var(--vr);font-family:"Hind Siliguri",sans-serif;font-weight:700}.vd .score span{font-family:"Hind Siliguri",sans-serif;font-weight:700}
+.vd .score{line-height:1.2;margin:4px 0}
+.cbox{margin:20px 0 14px;padding:20px 18px;border-radius:18px;background:#0A3D2E;color:#fff}
+.cb-t{font-size:21px;font-weight:700;margin:0 0 4px}.cb-s{margin:0 0 12px;color:#D4E8DE;font-size:16px}.cbox #cNote{margin:12px 0 0}
+.cline{background:#fff;color:#0C2A20;border-radius:12px;padding:12px;font-weight:600;margin:0 0 14px;user-select:all;-webkit-user-select:all}
+.vd .fg-btn{animation:none;font-size:19px;min-height:58px}
+.fol{margin:0 0 16px}.fol a{font-weight:700}
+.vd .tmr,.vd .ready b{font-family:"Hind Siliguri",sans-serif;font-weight:700}

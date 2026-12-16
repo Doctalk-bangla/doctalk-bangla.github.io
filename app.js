@@ -78,6 +78,14 @@ function renderTop() {
   const sub = open ? L(`শেষ হতে বাকি ${BN(d)} দিন ${BN(h)} ঘণ্টা${st.players ? ` · এখন পর্যন্ত ${BN(st.players)} জন খেলেছেন` : ' · অংশগ্রহণ ফ্রি'}`, `${d} days ${h} hours left${st.players ? ` · ${st.players} played so far` : ' · free to join'}`) : L('পরের রাউন্ডের খবর পেতে পেজ ফলো করুন', 'Follow the page to hear about the next round');
   q.innerHTML = `<div class="qc-txt"><small>${head}</small><h3>${L('১৫টি প্রশ্ন, ১টি সারপ্রাইজ গিফট হ্যাম্পার', '15 questions, 1 surprise gift hamper')}</h3><p>${sub}</p></div><div class="qc-gift">🎁</div>${W ? `<div class="qc-win">🥇 ${L(`রাউন্ড ${BN(W.round)} বিজয়ী`, `Round ${W.round} winner`)}: <b>${W.name}</b> (${W.district}) · ${BN(W.score)}/১৫</div>` : ''}<span class="qc-go">${open ? L('এখনই খেলুন →', 'Play now →') : L('বিস্তারিত দেখুন →', 'See details →')}</span>`;
 }
+// ===== Victory Day quiz card: live on 16 Dec, "result" until 19 Dec, then it hides itself =====
+(function victory() {
+  const c = $('#vCard'), n = $('#vNav'), now = Date.now(), end = Date.parse('2026-12-16T23:59:59+06:00');
+  if (!c || now > Date.parse('2026-12-19T23:59:59+06:00')) return;
+  const live = now <= end; c.hidden = false; if (n) n.hidden = false;
+  const sun = '<svg class="vc-sun" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="56" fill="#E8283C"/><path d="M0 70h40l5-8 6 8h5l4 12 8-42 9 53 6-23h6l5-7 6 7h30" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';
+  c.innerHTML = `<div><small>${L('১৬ ডিসেম্বর, মহান বিজয় দিবস', '16 December, Victory Day')}</small><h3>${L('বিজয় দিবসের স্বাস্থ্য কুইজ', 'Victory Day health quiz')}</h3><p>${live ? L('২০টি সহজ প্রশ্ন, একজন পাবেন গিফট হ্যাম্পার। আজ রাত ১১:৫৯ পর্যন্ত।', '20 easy questions, one gift hamper winner. Open until 11:59 pm today.') : L('কুইজ শেষ হয়েছে। লিডারবোর্ড ও ফলাফল দেখুন।', 'The quiz has ended. See the leaderboard and result.')}</p></div>${sun}<span class="vc-go">${live ? L('কুইজ শুরু করুন', 'Start the quiz') : L('ফলাফল দেখুন', 'See the result')}</span>`;
+})();
 if (CONFIG.QUIZ_API) fetch(CONFIG.QUIZ_API + '?action=status&_=' + Date.now()).then((r) => r.json()).then((j) => { if (j && j.ok) { QZ = j; renderTop(); } }).catch(() => {});
 
 // ===== posts =====

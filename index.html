@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <nav class="nav"><div class="wrap">
@@ -24,6 +24,7 @@
   <button class="lang menu" id="menuBtn" aria-label="Menu">☰</button>
   <div class="links" id="links">
     <a href="#home"><span lang="bn">হোম</span><span lang="en">Home</span></a>
+    <a href="victory.html" class="quizlink" id="vNav" hidden><span lang="bn">বিজয় দিবসের কুইজ</span><span lang="en">Victory Day quiz</span></a>
     <a href="quiz.html" class="quizlink"><span lang="bn">🎁 কুইজ জিতুন</span><span lang="en">🎁 Win quiz</span></a>
     <a href="#health"><span lang="bn">রোগ ও প্রাথমিক চিকিৎসা</span><span lang="en">Health A–Z</span></a>
     <a href="#tools"><span lang="bn">হেলথ টুলস</span><span lang="en">Health tools</span></a>
@@ -50,6 +51,7 @@
       <p class="muted"><span lang="bn">একজন মেডিকেল শিক্ষার্থীর যাচাই করা স্বাস্থ্য তথ্য, ফ্রি টুলস আর প্রতিদিনের সতর্কতা</span><span lang="en">Health information checked by a medical student, free tools and daily alerts</span></p>
     </div>
 
+    <a class="vcard" id="vCard" href="victory.html" hidden></a>
     <div class="h2-top">
       <a class="qcard" id="quizCard" href="quiz.html"></a>
       <div class="acard" id="alertCard"></div>
@@ -187,6 +189,6 @@
 </dialog>
 <dialog id="dlg"><div class="dlg-top"><b id="dlgTitle"></b><button class="btn ghost" id="dlgClose">✕</button></div><div class="dlg" id="dlgBody"></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

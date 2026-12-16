@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bn" data-lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>বিজয় দিবসের স্বাস্থ্য কুইজ | DocTalk-বাংলা</title>
+<meta name="description" content="মহান বিজয় দিবস উপলক্ষে DocTalk-বাংলার স্বাস্থ্য কুইজ। ২০টি সহজ প্রশ্ন, একজন বিজয়ী পাবেন গিফট হ্যাম্পার। ১৬ ডিসেম্বর রাত ১১:৫৯ পর্যন্ত, অংশগ্রহণ ফ্রি।">
+<meta property="og:title" content="বিজয় দিবসের স্বাস্থ্য কুইজ">
+<meta property="og:description" content="২০টি সহজ প্রশ্ন, একজন বিজয়ী পাবেন গিফট হ্যাম্পার। আজ রাত ১১:৫৯ পর্যন্ত। অংশগ্রহণ ফ্রি।">
+<meta property="og:image" content="https://doctalk-bangla.github.io/img/og-victory.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://doctalk-bangla.github.io/victory.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06281C">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="quiz.css?v=5">
+<link rel="stylesheet" href="victory.css?v=1">
+</head>
+<body class="qz vd">
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="./" aria-label="DocTalk-বাংলা"><svg viewBox="0 0 120 120" width="36" height="36" aria-hidden="true"><defs><linearGradient id="grnv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4FA3FF"/><stop offset="1" stop-color="#3FE0CF"/></linearGradient><linearGradient id="gxnv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3FE0CF"/><stop offset="1" stop-color="#4FA3FF"/></linearGradient></defs><path d="M93.63 69.29A38 38 0 1 1 50.71 26.37" fill="none" stroke="url(#grnv)" stroke-width="17"/><g fill="url(#gxnv)"><rect x="78" y="14" width="13" height="40" rx="2"/><rect x="64.5" y="27.5" width="40" height="13" rx="2"/></g></svg><span class="wm">DocTalk<em>-বাংলা</em></span></a>
+  <a class="lang" href="#board" data-go="board">লিডারবোর্ড</a>
+</div></nav>
+
+<main>
+<section class="vhero" data-screen="home">
+  <div class="wrap vhero-in">
+    <div class="vart"><svg viewBox="0 0 440 440" class="sun" aria-hidden="true"><defs><radialGradient id="vg" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#FF4B5C"/><stop offset="1" stop-color="#D31F35"/></radialGradient></defs>
+<circle class="ring r2" cx="220" cy="220" r="205"/><circle class="ring" cx="220" cy="220" r="178"/><circle cx="220" cy="220" r="148" fill="url(#vg)"/>
+<path class="ecg" d="M0 236H128l14-22 16 22h16l12 34 24-120 26 150 16-64h18l14-18 16 18H440" pathLength="100"/></svg></div>
+    <div class="vtxt">
+      <p class="vdate">১৬ ডিসেম্বর, মহান বিজয় দিবস</p>
+      <h1>বিজয় দিবসের<br>স্বাস্থ্য কুইজ</h1>
+      <div class="winbox" id="winBox" hidden></div>
+      <p class="lead">স্বাস্থ্য নিয়ে ২০টি সহজ প্রশ্ন। সবচেয়ে বেশি সঠিক উত্তর দিয়ে একজন জিতে নেবেন <b>গিফট হ্যাম্পার</b>।</p>
+      <div class="qcta"><button class="btn big vbtn" data-go="form" id="playBtn">কুইজ শুরু করুন</button><button class="btn ghost" data-go="board">লিডারবোর্ড</button></div>
+      <p class="cd-label" id="cdLabel">কুইজ শেষ হতে বাকি</p>
+      <div class="cd" id="countdown"><div><b data-cd="h">--</b><span>ঘণ্টা</span></div><div><b data-cd="m">--</b><span>মিনিট</span></div><div><b data-cd="s">--</b><span>সেকেন্ড</span></div></div>
+      <p class="players" id="playersLine" hidden>এখন পর্যন্ত <b id="playersN">০</b> জন অংশ নিয়েছেন</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band vband" data-screen="home">
+  <ul class="vfacts"><li><b>২০</b>টি প্রশ্ন</li><li>প্রতিটিতে <b>২০</b> সেকেন্ড</li><li>সময় লাগবে <b>৪–৬</b> মিনিট</li><li>অংশগ্রহণ <b>ফ্রি</b></li></ul>
+  <h2>যেভাবে অংশ নেবেন</h2>
+  <ol class="vsteps">
+    <li><div><h3>কুইজটি শেষ করুন</h3><p>নাম, মোবাইল নম্বর আর জেলা দিয়ে শুরু করুন। শেষ হলেই স্কোর দেখতে পাবেন।</p></div></li>
+    <li><div><h3>ফেসবুক পোস্টে স্কোর কমেন্ট করুন</h3><p>আপনার স্কোর আর একটি কোড পাবেন। এক চাপেই কপি হবে, কুইজের পোস্টে কমেন্ট করে দিন।</p></div></li>
+    <li><div><h3>ফলাফল জানুন ১৭ ডিসেম্বর</h3><p>বিজয়ীর নাম ঘোষণা হবে DocTalk-বাংলা ফেসবুক পেজে। পেজটি ফলো করে রাখলে খবরটি সহজে পাবেন।</p></div></li>
+  </ol>
+  <p class="vfollow"><a class="btn fb" data-fb href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg><span>DocTalk-বাংলা ফলো করুন</span></a></p>
+
+  <details class="rules" id="rules">
+    <summary>নিয়মাবলি</summary>
+    <ol>
+      <li>বাংলাদেশে বসবাসকারী যে কেউ অংশ নিতে পারবেন। অংশগ্রহণ সম্পূর্ণ ফ্রি।</li>
+      <li>কুইজ চলবে ১৬ ডিসেম্বর ২০২৬, রাত ১১:৫৯ পর্যন্ত।</li>
+      <li>মোট ২০টি প্রশ্ন, প্রতিটির জন্য ২০ সেকেন্ড। আগের প্রশ্নে ফেরা যাবে না।</li>
+      <li>একটি মোবাইল নম্বর দিয়ে <b>একবারই</b> অংশ নেওয়া যাবে। একটি ডিভাইস থেকে সর্বোচ্চ ২টি নম্বর।</li>
+      <li>কুইজের মাঝে অন্য অ্যাপ বা ট্যাবে গেলে সেই প্রশ্নের উত্তর বাতিল হবে।</li>
+      <li><b>স্কোর কমেন্ট করা আবশ্যক:</b> কুইজ শেষে পাওয়া স্কোর ও কোড DocTalk-বাংলা ফেসবুক পেজের কুইজ পোস্টে কমেন্ট করতে হবে, ১৭ ডিসেম্বর সকাল ১০টার মধ্যে। কমেন্ট না থাকলে পুরস্কারের জন্য বিবেচনা করা হবে না।</li>
+      <li><b>বিজয়ী নির্বাচন:</b> কমেন্টের স্কোর ওয়েবসাইটের রেকর্ডের সঙ্গে মিলিয়ে দেখা হবে। সবচেয়ে বেশি সঠিক উত্তর যাঁর, তিনিই বিজয়ী। স্কোর সমান হলে যাঁর মোট সময় কম, আর সময়ও সমান হলে লটারি। বিজয়ী ১ জন।</li>
+      <li>ফলাফল ঘোষণা হবে ১৭ ডিসেম্বর ২০২৬, DocTalk-বাংলা ফেসবুক পেজে। বিজয়ীর নামের প্রথম অংশ ও নম্বরের শেষ ৩ সংখ্যা প্রকাশ করা হবে এবং ফোনে যোগাযোগ করা হবে। ৪৮ ঘণ্টার মধ্যে সাড়া না পেলে পরবর্তী জন বিজয়ী হবেন।</li>
+      <li>গিফট হ্যাম্পার বাংলাদেশের যেকোনো ঠিকানায় বিনা খরচে কুরিয়ারে পাঠানো হবে। এটি নগদ টাকায় বদলানো যাবে না।</li>
+      <li>ভুয়া নম্বর, বট বা অন্য অসদুপায় ধরা পড়লে অংশগ্রহণ বাতিল হবে।</li>
+      <li>আপনার নম্বর শুধু বিজয়ীর সঙ্গে যোগাযোগের জন্য ব্যবহার হবে, কারও সঙ্গে শেয়ার করা হবে না।</li>
+      <li>এই আয়োজন Facebook বা Meta পরিচালিত, স্পন্সরকৃত বা অনুমোদিত নয়।</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ============ FORM ============ -->
+<section class="wrap band narrow" data-screen="form" hidden>
+  <div class="card qcard">
+    <h2>আপনার তথ্য দিন</h2>
+    <p class="muted small">বিজয়ী হলে এই নম্বরে যোগাযোগ করা হবে। পুরো নম্বর কোথাও প্রকাশ বা শেয়ার করা হবে না।</p>
+    <form id="joinForm" autocomplete="on" novalidate>
+      <label>আপনার নাম<input name="name" required maxlength="40" placeholder="যেমন: রাকিব হাসান" autocomplete="name"></label>
+      <label>মোবাইল নম্বর<input name="phone" required inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" autocomplete="tel"></label>
+      <label>জেলা<select name="district" id="distSel" required><option value="">জেলা বেছে নিন</option></select></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="warn">
+        <b>শুরু করার আগে জেনে নিন</b>
+        <ul><li>২০টি প্রশ্ন, প্রতিটিতে <b>২০ সেকেন্ড</b>, আগের প্রশ্নে ফেরা যাবে না।</li>
+        <li>কুইজের মাঝে অন্য অ্যাপ বা ট্যাবে গেলে সেই প্রশ্ন <b>বাতিল</b>।</li>
+        <li>একবারই অংশ নিতে পারবেন। ভালো ইন্টারনেট সংযোগে শুরু করুন।</li></ul>
+      </div>
+      <label class="chk"><input type="checkbox" name="agree" required> আমি <a href="#rules" data-go="rules">নিয়মাবলি</a> পড়েছি ও মেনে নিচ্ছি</label>
+      <p class="err" id="formErr" role="alert"></p>
+      <button class="btn y big full" id="startBtn" type="submit">শুরু করুন ▶</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section class="wrap band narrow play" data-screen="play" hidden>
+  <div class="ready" id="ready"><p>প্রস্তুত হন…</p><b id="readyN">৩</b></div>
+  <div class="qbox" id="qbox" hidden>
+    <div class="qtop"><span id="qNo">প্রশ্ন ১/২০</span><span class="tmr" id="tmr">২০</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <canvas id="qCanvas" class="qtext" aria-label="প্রশ্ন"></canvas>
+    <div class="opts" id="opts"></div>
+    <p class="leftwarn" id="leftWarn" hidden>⚠️ আপনি পেজ ছেড়ে গিয়েছিলেন, এই প্রশ্নটি বাতিল হবে।</p>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section class="wrap band narrow" data-screen="result" hidden>
+  <div class="card qcard ctr rcard" id="rCard"><div class="rbody">
+    <p class="rhead">আপনার ফলাফল</p>
+    <div class="score"><b id="rScore">০</b><span>/২০</span></div>
+    <p class="rmeta">সময়: <b id="rTime">০</b> সেকেন্ড, অবস্থান: <b id="rRank">-</b></p>
+    <p id="rMsg" class="rmsg"></p>
+    <div class="cbox">
+      <p class="cb-t">শেষ ধাপ: স্কোরটি কমেন্ট করুন</p>
+      <p class="cb-s">ফেসবুকে কুইজের পোস্টে এই লেখাটি কমেন্ট করলে আপনার অংশগ্রহণ সম্পূর্ণ হবে।</p>
+      <p class="cline" id="cLine"></p>
+      <a class="fg-btn" id="cBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg><span>কপি করে কমেন্ট করুন</span></a>
+      <p class="cb-s" id="cNote" hidden>লেখাটি কপি হয়েছে। কুইজের পোস্টের কমেন্টে পেস্ট করে দিন।</p>
+    </div>
+    <p class="fol">ফলাফল ১৭ ডিসেম্বর, আমাদের পেজে। <a id="fCardBtn" href="#" target="_blank" rel="noopener"><span>পেজ ফলো করুন</span></a></p>
+    <img id="shareImg" class="shareimg" alt="আপনার স্কোর কার্ড">
+    <div class="qcta col">
+      <button class="btn vbtn big full" id="shareBtn">স্কোর কার্ড শেয়ার করুন</button>
+      <a class="btn fb full" id="fbShare" target="_blank" rel="noopener">ফেসবুকে কুইজের লিংক শেয়ার করুন</a>
+      <button class="btn ghost full" data-go="board">লিডারবোর্ড দেখুন</button>
+      <a class="btn ghost full" href="quiz.html">১৫ দিনের নিয়মিত কুইজেও অংশ নিন</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ BOARD ============ -->
+<section class="wrap band narrow" data-screen="board" hidden>
+  <div class="card qcard">
+    <div class="bhead"><h2>লিডারবোর্ড</h2><span class="muted small" id="bUpd"></span></div>
+    <p class="muted small">সর্বোচ্চ স্কোর আগে, সমান হলে কম সময় আগে। প্রতি ৩০ সেকেন্ডে হালনাগাদ হয়।</p>
+    <ol class="board" id="board"><li class="muted">লোড হচ্ছে…</li></ol>
+    <div class="qcta col"><button class="btn vbtn full" data-go="form" id="boardPlay">আমিও অংশ নেব</button><button class="btn ghost full" data-go="home">কুইজের পাতা</button></div>
+  </div>
+</section>
+
+<section class="wrap band narrow" data-screen="closed" hidden>
+  <div class="card qcard ctr"><h2 id="closedT">বিজয় দিবসের কুইজ শেষ হয়েছে</h2><p id="closedP" class="muted">অংশ নেওয়ার জন্য ধন্যবাদ। ফলাফল ১৭ ডিসেম্বর আমাদের ফেসবুক পেজে।</p>
+  <div class="qcta col"><a class="btn fb full" data-fb href="#">ফেসবুক পেজ</a><button class="btn ghost full" data-go="board">লিডারবোর্ড</button><a class="btn ghost full" href="quiz.html">১৫ দিনের নিয়মিত কুইজ</a></div></div>
+</section>
+</main>
+
+<footer class="qfoot"><div class="wrap small">© ২০২৬ DocTalk-বাংলা · <a href="./">হোম</a> · <a href="#rules" data-go="rules">নিয়মাবলি</a> · এই আয়োজন Facebook বা Meta পরিচালিত বা স্পন্সরকৃত নয়।<br>কুইজের তথ্য শুধু সচেতনতার জন্য, চিকিৎসার জন্য ডাক্তারের পরামর্শ নিন।</div></footer>
+
+<script src="victory.js?v=1"></script>
+</body>
+</html>

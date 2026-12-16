@@ -30,7 +30,7 @@ h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
 .btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
 .lang{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)!important;color:#fff;border:0;border-radius:10px;min-height:40px;padding:6px 12px;font:600 15px inherit;font-family:inherit;cursor:pointer}
 .menu{display:none}
-@media(max-width:1240px){.menu{display:inline-flex}.links{display:none;width:100%;padding-bottom:10px}.links.open{display:flex}}
+@media(max-width:1460px){.menu{display:inline-flex}.links{display:none;width:100%;padding-bottom:10px}.links.open{display:flex}}
 /* alert */
 .alert{background:#0A1E3A;color:#E6EEF8;font-weight:500;border-bottom:1px solid rgba(255,255,255,.06)}
 .alert .wrap{display:flex;gap:12px;align-items:center;padding-block:10px;flex-wrap:wrap}
@@ -201,3 +201,11 @@ footer a{color:#fff}
 .alert .wrap{flex-wrap:nowrap;cursor:pointer}
 .alert #alertText{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:380px){.tile b{font-size:12px}}
+
+/* Victory Day quiz card (home) */
+.vcard{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center;margin-top:16px;padding:20px 22px;border-radius:20px;background:linear-gradient(120deg,#0B5A40,#06281C);color:#fff;text-decoration:none;overflow:hidden;position:relative}
+.vcard[hidden],.links a[hidden]{display:none}
+.vcard small{color:#F4D58D;font-weight:600;font-size:15px}.vcard h3{font-size:clamp(23px,4vw,32px);margin:2px 0 4px}.vcard p{margin:0;color:#D4E8DE}
+.vcard .vc-sun{width:clamp(84px,18vw,130px);height:auto;grid-row:span 2}
+.vcard .vc-go{justify-self:start;background:#D9263C;border-radius:12px;padding:10px 20px;font-weight:700;margin-top:8px}
+@media(max-width:560px){.vcard .vc-sun{grid-row:auto}.vcard .vc-go{grid-column:1/-1;justify-self:stretch;text-align:center}}
