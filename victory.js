@@ -5,7 +5,7 @@
 const QUIZ_API = 'https://script.google.com/macros/s/AKfycbzFMFaEF07XPV-SZvXGXrSSi_mD1_WEsU5Ranc9KgNixZq0UvlPtbq1m8s8wyFwXck7/exec';   // ← paste the Google Apps Script web-app URL here (ends with /exec)
 const FB_URL = 'https://www.facebook.com/profile.php?id=61596380207663';
 const QUIZ_URL = 'https://doctalk-bangla.github.io/victory.html';
-const EV = 'vd26', N = 20;
+const EV = 'vd26', N = 20, CY = 'VD2026';
 let EVENT = { postUrl: '', winner: null };   // data/victory.json: link of the Facebook quiz post + winner
 
 // ===== helpers =====
@@ -46,9 +46,9 @@ async function api(action, body) {
 let STATUS = null, boardTimer = null;
 function show(name) {
   if (name === 'form' || name === 'play') {
+    const mine = store.get('vd_res_' + CY, null);
+    if (mine && name === 'form') { openResult(mine); return; }
     if (STATUS && !STATUS.open) name = 'closed';
-    const mine = STATUS && store.get('vd_res_' + STATUS.cycle, null);
-    if (mine && name === 'form') { renderResult(mine, false); name = 'result'; }
   }
   $$('[data-screen]').forEach((s) => { s.hidden = s.dataset.screen !== name; });
   clearInterval(boardTimer);
@@ -72,7 +72,7 @@ async function loadStatus() {
   const mine = STATUS.cycle && store.get('vd_res_' + STATUS.cycle, null);
   if (mine) { $('#playBtn').textContent = '✓ আপনার ফলাফল দেখুন'; }
   if (!STATUS.open && STATUS.err) { $('#closedT').textContent = 'সংযোগে সমস্যা হচ্ছে'; $('#closedP').textContent = 'পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।'; }
-  else if (!STATUS.open) $('#playBtn').textContent = 'কুইজ শেষ হয়েছে';
+  else if (!STATUS.open && !mine) $('#playBtn').textContent = 'কুইজ শেষ হয়েছে';
   tick(); setInterval(tick, 1000);
   const h = location.hash.slice(1);
   if (['board', 'form'].includes(h)) show(h);
@@ -188,8 +188,36 @@ function finish(r) {
   PLAYING = false; CUR = null;
   const res = { cycle: STATUS.cycle, score: r.score, total: r.total, timeSec: r.timeSec, rank: r.rank, players: r.players, name: SESSION.name, code: r.code };
   store.set('vd_res_' + STATUS.cycle, res);
+  openResult(res);
+}
+// ===== follow popup: comes after the last question, before the result =====
+// Opening the page and coming back shows the result by itself. We cannot see who really followed, so
+// people who already follow (or cannot open Facebook) always have a direct link to their result.
+const GATE = 'vd_gate_' + CY;                // '' -> 'wait' (went to Facebook) -> 'done'
+let wentAt = 0;
+function openResult(res) {
+  if (store.get(GATE, '') === 'done' || store.get('vd_fr_' + CY, false)) { reveal(res); return; }
+  show('gate');
+}
+function reveal(res) {
+  res = res || store.get('vd_res_' + CY, null); if (!res) return;
+  store.set(GATE, 'done'); wentAt = 0;
   renderResult(res, true); show('result');
 }
+function hit(k) { try { fetch('https://countapi.mileshilliard.com/api/v1/hit/doctalk-bangla-victory-' + k, { keepalive: true }); } catch (e) {} }
+$('#gateGo').href = FB_URL;
+$('#gateGo').addEventListener('click', () => {
+  store.set(GATE, 'wait'); wentAt = Date.now(); hit('follow');
+  $('#gateNote').hidden = false;
+  setTimeout(() => { $('#gateSee').classList.add('btn', 'ghost', 'full'); $('#gateSee').textContent = 'ফলাফল দেখুন'; }, 5000);
+});
+$('#gateSee').addEventListener('click', () => { hit('skip'); reveal(); });
+function back() { if (!document.hidden && wentAt && Date.now() - wentAt > 1200 && store.get(GATE, '') === 'wait') { store.set('vd_fr_' + CY, true); reveal(); } }
+document.addEventListener('visibilitychange', back);
+window.addEventListener('focus', back);
+window.addEventListener('pageshow', back);
+// Facebook opened in the same window and the browser reloaded us on the way back
+function resume() { if (store.get(GATE, '') === 'wait' && store.get('vd_res_' + CY, null)) { store.set('vd_fr_' + CY, true); reveal(); } }
 function renderResult(res, fresh) {
   // big follow card under the score (does not block the result)
   const fb = $('#fCardBtn'); fb.href = FB_URL;
@@ -265,5 +293,6 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 // quiz page visits (same free counter as the site)
 try { if (!store.get('vd_vc', false)) { fetch('https://countapi.mileshilliard.com/api/v1/hit/doctalk-bangla-victory-visits'); store.set('vd_vc', true); } } catch (e) {}
 
+resume();
 loadStatus();
 })();

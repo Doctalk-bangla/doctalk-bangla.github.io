@@ -41,3 +41,17 @@
 .vd .fg-btn{animation:none;font-size:19px;min-height:58px}
 .fol{margin:0 0 16px}.fol a{font-weight:700}
 .vd .tmr,.vd .ready b{font-family:"Hind Siliguri",sans-serif;font-weight:700}
+
+/* follow popup before the result */
+.gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:linear-gradient(180deg,#0A4431,#04180F);overflow:auto}
+.gate[hidden]{display:none}
+.gate-card{width:min(440px,100%);background:#fff;color:#0C2A20;border-radius:24px;padding:26px 22px 18px;text-align:center;animation:gatein .35s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes gatein{from{transform:translateY(30px) scale(.95);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gate-card{animation:none}}
+.gate-lock{width:150px;height:150px;margin:0 auto 14px;border-radius:50%;background:#D9263C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px}
+.gate-lock b{font-size:54px;filter:blur(5px);line-height:1}
+.gate-card h2{margin:0 0 8px;font-size:26px;line-height:1.35}.gate-card p{margin:0 0 16px;font-size:18px;line-height:1.55}
+.vd .gate .fg-btn{width:100%;min-height:62px;font-size:21px}
+.gate-card .gate-note{margin:12px 0 0;font-weight:600;color:#0B6B4B}.gate-card .gate-win{margin:14px 0 6px;font-size:15px;color:#50685E}
+.gate-see{font:inherit;font-size:16px;background:none;border:0;color:#33594A;text-decoration:underline;padding:12px;min-height:44px;cursor:pointer}
+.gate-see.btn{border:2px solid #0B6B4B;color:#0B6B4B;text-decoration:none;font-weight:700;margin-top:4px}

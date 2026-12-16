@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="quiz.css?v=5">
-<link rel="stylesheet" href="victory.css?v=1">
+<link rel="stylesheet" href="victory.css?v=2">
 </head>
 <body class="qz vd">
 <nav class="nav"><div class="wrap">
@@ -108,6 +108,19 @@
   </div>
 </section>
 
+<!-- ============ FOLLOW POPUP (before the result) ============ -->
+<section class="gate" data-screen="gate" hidden>
+  <div class="gate-card" role="dialog" aria-labelledby="gateT">
+    <div class="gate-lock" aria-hidden="true"><b>??</b><span>/২০</span></div>
+    <h2 id="gateT">কুইজ শেষ! আপনার ফলাফল প্রস্তুত</h2>
+    <p>DocTalk-বাংলা পেজটি ফলো করে এখানে ফিরে আসুন, ফলাফল সঙ্গে সঙ্গে দেখতে পাবেন।</p>
+    <a class="fg-btn" id="gateGo" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg><span>ফলো করে ফলাফল দেখুন</span></a>
+    <p class="gate-note" id="gateNote" hidden>ফলো করা হলে এই পাতায় ফিরে আসুন।</p>
+    <p class="gate-win">গিফট হ্যাম্পার বিজয়ীর নাম ১৭ ডিসেম্বর এই পেজেই ঘোষণা হবে।</p>
+    <button type="button" class="gate-see" id="gateSee">আগেই ফলো করেছি, ফলাফল দেখুন</button>
+  </div>
+</section>
+
 <!-- ============ RESULT ============ -->
 <section class="wrap band narrow" data-screen="result" hidden>
   <div class="card qcard ctr rcard" id="rCard"><div class="rbody">
@@ -151,6 +164,6 @@
 
 <footer class="qfoot"><div class="wrap small">© ২০২৬ DocTalk-বাংলা · <a href="./">হোম</a> · <a href="#rules" data-go="rules">নিয়মাবলি</a> · এই আয়োজন Facebook বা Meta পরিচালিত বা স্পন্সরকৃত নয়।<br>কুইজের তথ্য শুধু সচেতনতার জন্য, চিকিৎসার জন্য ডাক্তারের পরামর্শ নিন।</div></footer>
 
-<script src="victory.js?v=2"></script>
+<script src="victory.js?v=3"></script>
 </body>
 </html>
