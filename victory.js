@@ -132,12 +132,12 @@ function renderQ(q) {
   CUR = q; left = false; sending = false;
   $('#ready').hidden = true; $('#qbox').hidden = false; $('#leftWarn').hidden = true;
   $('#qNo').textContent = `প্রশ্ন ${bn(q.i + 1)}/${bn(q.n)}`;
-  drawText($('#qCanvas'), q.q, { size: 21, weight: 700, pad: 18, color: css('--ink') });
+  drawText($('#qCanvas'), q.q, { size: 21, weight: 700, pad: 18, color: getComputedStyle(document.body).color });
   const box = $('#opts'); box.innerHTML = ''; box.classList.remove('locked');
   q.o.forEach((txt, k) => {
     const b = document.createElement('button'); b.className = 'opt'; b.type = 'button'; b.setAttribute('aria-label', 'অপশন ' + bn(k + 1));
     const c = document.createElement('canvas'); b.appendChild(c); box.appendChild(b);
-    drawText(c, ['ক', 'খ', 'গ', 'ঘ'][k] + ')  ' + txt, { size: 18, weight: 600, pad: 14, color: css('--ink') });
+    drawText(c, ['ক', 'খ', 'গ', 'ঘ'][k] + ')  ' + txt, { size: 18, weight: 600, pad: 14, color: getComputedStyle(document.body).color });
     b.addEventListener('click', () => submit(k, b));
   });
   const total = q.sec, t0 = performance.now();
